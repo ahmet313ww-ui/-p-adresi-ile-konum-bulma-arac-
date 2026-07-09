@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Adres ile Konum Bulma Aracı</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 IP Adres ile Konum Bulma Aracı</h1>
+            <p>Herhangi bir IP adresinin bulunduğu yeri harita üzerinde keşfet</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="ipInput" 
+                    placeholder="IP adresini girin (örn: 8.8.8.8)"
+                    class="input-field"
+                >
+                <button id="searchBtn" class="btn-primary">🔍 Ara</button>
+                <button id="autoDetectBtn" class="btn-secondary">📍 Benim IP'im</button>
+            </div>
+
+            <div id="loadingSpinner" class="spinner hidden"></div>
+
+            <div class="content-wrapper">
+                <div class="info-section">
+                    <div id="errorMessage" class="error hidden"></div>
+                    <div id="resultContainer" class="result-container hidden">
+                        <h2>Konum Bilgileri</h2>
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <span class="label">📱 IP Adresi</span>
+                                <span id="ipAddress" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">🌐 Ülke</span>
+                                <span id="country" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">🏙️ Şehir</span>
+                                <span id="city" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">📍 Bölge</span>
+                                <span id="region" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">📐 Enlem</span>
+                                <span id="latitude" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">📐 Boylam</span>
+                                <span id="longitude" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">⏰ Saat Dilimi</span>
+                                <span id="timezone" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">🌐 İSP</span>
+                                <span id="isp" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">📮 Posta Kodu</span>
+                                <span id="postal" class="value">-</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="label">📊 Ülke Kodu</span>
+                                <span id="countryCode" class="value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-section">
+                    <div id="map" class="map"></div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>📝 Son Aramalar</h2>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 IP Adres ile Konum Bulma Aracı | Powered by <a href="https://ipapi.co" target="_blank">ipapi.co</a></p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
